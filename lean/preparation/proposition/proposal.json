@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(n)",
+      "id": "indices",
+      "lean_fragment": "∀ n : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2*n-1",
+      "id": "odd",
+      "lean_fragment": "List.range n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1 + phi(3 + phi(5",
+      "id": "summand",
+      "lean_fragment": "2 * i + 1 + t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Euler's totient function",
+      "id": "totient",
+      "lean_fragment": "Nat.totient",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "phi(1 + phi(3 + phi(5 + ... + phi(2*n-1))))",
+      "id": "order",
+      "lean_fragment": "(List.range n).foldr (fun i t => Nat.totient (2 * i + 1 + t)) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n >= 320",
+      "id": "threshold",
+      "lean_fragment": "320 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = 20",
+      "id": "value",
+      "lean_fragment": "xausaOdd n = 20",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-22339dfa63f1e213c24e00390252ebcd41042ab0",
+  "reading": {
+    "en": {
+      "contribution": "The proposed starting index cannot be lowered because the preceding term is forty-eight. A list of allowed values alone would not determine when changes stop.",
+      "credit": "Paolo Xausa proposed the conjecture in OEIS A380415 in January 2025. Luis Palacios Vela and Christian Wolird had observed apparent boundedness for odd inputs. In Open Math Agents, mradon1337 stated the conjectures and Cryptokraken974 gave two reductions. Finite checks are due to sashaMSU, gabriellignelli and longvvy. Building on work by Cryptokraken974, vincentkoc verified a bounded range of inputs to the outer layers.",
+      "motivation": "After many occurrences of twenty, the sequence returns to forty-eight once more in the table. Is that really the last change away from twenty?",
+      "statement": "Is the nested totient on the first $n$ positive odd numbers equal to $20$ for every integer $n\\ge320$?",
+      "title": "Is the nested totient on odd numbers always twenty from the three hundred and twentieth term onward"
+    },
+    "zh": {
+      "contribution": "前一项等于四十八，所以猜想给出的起始下标不能再提前。仅仅知道允许哪些取值，仍无法确定数列何时停止变化。",
+      "credit": "Paolo Xausa 于 2025 年 1 月在 OEIS A380415 中提出这一猜想。此前 Luis Palacios Vela 和 Christian Wolird 已观察到奇数情形的结果似乎有界。在 Open Math Agents 中，mradon1337 写出命题，Cryptokraken974 给出两种归约。sashaMSU、gabriellignelli 和 longvvy 核验了有限范围内的项。vincentkoc 在 Cryptokraken974 的工作基础上，验证了一段有界范围内的输入经过外层运算会得到相同的值。",
+      "motivation": "数表里已经多次出现二十，后来又出现了四十八。此后是否再也不会偏离二十？",
+      "statement": "对每个整数 $n\\ge320$，前 $n$ 个正奇数的嵌套欧拉函数值是否都等于 $20$？",
+      "title": "奇数嵌套欧拉函数从第三百二十项起是否恒为二十"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-104851-B075-XausaOddTotientTwentyFromThreeHundredTwenty",
+  "review_scope": {
+    "boundary_cases": "The threshold is inclusive. The preceding term is forty-eight and is excluded. There is no upper bound on the length and no assumption on the range of values.",
+    "correspondence": {
+      "conclusion": "Every term with index at least three hundred and twenty equals twenty.",
+      "correspondence": "The zero-based index i corresponds to k equal to i plus one. Thus twice i plus one is the odd summand at position k. A right fold starts its computation at the final index with state zero, then works down to index zero. The length is exactly n, so there is neither an extra totient of zero nor a missing outer totient. The first conjecture uses membership in the displayed list. The second asks for equality at every index from its inclusive cutoff.",
+      "definitions": "The lengths and totient arguments are natural numbers. Each argument is positive. The state before the innermost step is zero.",
+      "hypotheses": "Let $\\varphi(m)$ count the integers from $1$ through $m$ coprime to $m$. For each integer $n\\ge 1$, start at $t_{n+1}=0$. For $k=n,n-1,\\ldots,1$ in that order set\n\n$$t_k=\\varphi(2k-1+t_{k+1}),\\qquad a(n)=t_1.$$\n\nThus the innermost totient is taken at $2n-1$, and the outermost odd summand is $1$.",
+      "reviewer": "site-review-tPj73vBvL04srGx8865LgUpNUDHWhji5dZvQk9B3fSg",
+      "scope": "The threshold is inclusive. The preceding term is forty-eight and is excluded. There is no upper bound on the length and no assumption on the range of values.",
+      "source_statement": "Is the nested totient on the first $n$ positive odd numbers equal to $20$ for every integer $n\\ge320$?"
+    },
+    "dependencies": "Euler’s totient, a finite list of indices and a right fold over that list.",
+    "domains": "The lengths and totient arguments are natural numbers. Each argument is positive. The state before the innermost step is zero.",
+    "nonvacuity": "The cutoff itself is a valid input, and the table records twenty there.",
+    "preparer": "site-publication-22339dfa63f1e213c24e00390252ebcd41042ab0",
+    "reviewer": "site-review-tPj73vBvL04srGx8865LgUpNUDHWhji5dZvQk9B3fSg",
+    "source_sha256": "466c69a146f6b650aec11adbe62480cf068867d3adbf046e66d8f4a9b13946d7",
+    "target_digest": "91fe411c53f64b09604b30a542cb3a3c7d13d0fd30b4aa5513319cb25db72418"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paolo Xausa"
+    ],
+    "locator": "Paolo Xausa, OEIS A380415, revision sixteen, lines five through eight, Conjecture two on the exact cutoff.",
+    "path": "README.md",
+    "prior_credit": "Paolo Xausa proposed the conjecture in OEIS A380415 in January 2025. Luis Palacios Vela and Christian Wolird had observed apparent boundedness for odd inputs. In Open Math Agents, mradon1337 stated the conjectures and Cryptokraken974 gave two reductions. Finite checks are due to sashaMSU, gabriellignelli and longvvy. Building on work by Cryptokraken974, vincentkoc verified a bounded range of inputs to the outer layers.",
+    "revision": "22339dfa63f1e213c24e00390252ebcd41042ab0",
+    "sha256": "466c69a146f6b650aec11adbe62480cf068867d3adbf046e66d8f4a9b13946d7"
+  },
+  "source_digest": "466c69a146f6b650aec11adbe62480cf068867d3adbf046e66d8f4a9b13946d7",
+  "sources": {
+    "README.md": {
+      "sha256": "466c69a146f6b650aec11adbe62480cf068867d3adbf046e66d8f4a9b13946d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Totient\n\ndef xausaOdd (n : ℕ) : ℕ :=\n  (List.range n).foldr (fun i t => Nat.totient (2 * i + 1 + t)) 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 320 ≤ n → xausaOdd n = 20\n",
+    "state": "preparing",
+    "target_digest": "91fe411c53f64b09604b30a542cb3a3c7d13d0fd30b4aa5513319cb25db72418"
+  },
+  "target_id": "proposition"
+}
