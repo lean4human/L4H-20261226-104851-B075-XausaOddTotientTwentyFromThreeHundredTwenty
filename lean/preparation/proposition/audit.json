@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero length is definable as an empty fold but lies outside both conjectures.",
+      "clause": "indices",
+      "conclusion": "The index ranges over all natural numbers, and the stated hypothesis specifies the relevant positive indices. The corresponding proposition is checked at the stated index.",
+      "definitions": "The index ranges over all natural numbers, and the stated hypothesis specifies the relevant positive indices. The source and Lean use the same right-nested expression.",
+      "dependencies": "The frozen code uses natural number totient and the list fold. The index ranges over all natural numbers, and the stated hypothesis specifies the relevant positive indices.",
+      "hypotheses": "The index ranges over all natural numbers, and the stated hypothesis specifies the relevant positive indices. The fold is applied on natural-number arguments.",
+      "nonvacuity": "The zero length is definable as an empty fold but lies outside both conjectures. The independent finite scan checks this boundary.",
+      "quantifiers": "The index ranges over all natural numbers, and the stated hypothesis specifies the relevant positive indices.",
+      "scope_and_credit": "The clause comes from the fixed source or its indexed definition. The zero length is definable as an empty fold but lies outside both conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At positive length one, the list contains only the odd summand one.",
+      "clause": "odd",
+      "conclusion": "Each fold index ranges from zero through one less than the input length and contributes twice the index plus one. The corresponding proposition is checked at the stated index.",
+      "definitions": "Each fold index ranges from zero through one less than the input length and contributes twice the index plus one. The source and Lean use the same right-nested expression.",
+      "dependencies": "The frozen code uses natural number totient and the list fold. Each fold index ranges from zero through one less than the input length and contributes twice the index plus one.",
+      "hypotheses": "Each fold index ranges from zero through one less than the input length and contributes twice the index plus one. The fold is applied on natural-number arguments.",
+      "nonvacuity": "At positive length one, the list contains only the odd summand one. The independent finite scan checks this boundary.",
+      "quantifiers": "Each fold index ranges from zero through one less than the input length and contributes twice the index plus one.",
+      "scope_and_credit": "The clause comes from the fixed source or its indexed definition. At positive length one, the list contains only the odd summand one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length two the inner argument is three and its totient is two, so the outer argument is three.",
+      "clause": "summand",
+      "conclusion": "At every layer the current odd summand is added to the already evaluated inner tail. The corresponding proposition is checked at the stated index.",
+      "definitions": "At every layer the current odd summand is added to the already evaluated inner tail. The source and Lean use the same right-nested expression.",
+      "dependencies": "The frozen code uses natural number totient and the list fold. At every layer the current odd summand is added to the already evaluated inner tail.",
+      "hypotheses": "At every layer the current odd summand is added to the already evaluated inner tail. The fold is applied on natural-number arguments.",
+      "nonvacuity": "For length two the inner argument is three and its totient is two, so the outer argument is three. The independent finite scan checks this boundary.",
+      "quantifiers": "At every layer the current odd summand is added to the already evaluated inner tail.",
+      "scope_and_credit": "The clause comes from the fixed source or its indexed definition. For length two the inner argument is three and its totient is two, so the outer argument is three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument is always positive inside the fold. At one the totient is one.",
+      "clause": "totient",
+      "conclusion": "The arithmetic function is the natural totient, specializing to the number of coprime residues. The corresponding proposition is checked at the stated index.",
+      "definitions": "The arithmetic function is the natural totient, specializing to the number of coprime residues. The source and Lean use the same right-nested expression.",
+      "dependencies": "The frozen code uses natural number totient and the list fold. The arithmetic function is the natural totient, specializing to the number of coprime residues.",
+      "hypotheses": "The arithmetic function is the natural totient, specializing to the number of coprime residues. The fold is applied on natural-number arguments.",
+      "nonvacuity": "The argument is always positive inside the fold. At one the totient is one. The independent finite scan checks this boundary.",
+      "quantifiers": "The arithmetic function is the natural totient, specializing to the number of coprime residues.",
+      "scope_and_credit": "The clause comes from the fixed source or its indexed definition. The argument is always positive inside the fold. At one the totient is one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length three the inner values are four, six and finally six, matching the printed list.",
+      "clause": "order",
+      "conclusion": "The fold proceeds right to left, beginning with zero and evaluating the largest odd summand first. The corresponding proposition is checked at the stated index.",
+      "definitions": "The fold proceeds right to left, beginning with zero and evaluating the largest odd summand first. The source and Lean use the same right-nested expression.",
+      "dependencies": "The frozen code uses natural number totient and the list fold. The fold proceeds right to left, beginning with zero and evaluating the largest odd summand first.",
+      "hypotheses": "The fold proceeds right to left, beginning with zero and evaluating the largest odd summand first. The fold is applied on natural-number arguments.",
+      "nonvacuity": "For length three the inner values are four, six and finally six, matching the printed list. The independent finite scan checks this boundary.",
+      "quantifiers": "The fold proceeds right to left, beginning with zero and evaluating the largest odd summand first.",
+      "scope_and_credit": "The clause comes from the fixed source or its indexed definition. For length three the inner values are four, six and finally six, matching the printed list.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The immediately preceding term at 319 is 48, and the term at 320 is 20.",
+      "clause": "threshold",
+      "conclusion": "The universal quantifier applies at every length at least 320, with equality at the cutoff allowed. The corresponding proposition is checked at the stated index.",
+      "definitions": "The universal quantifier applies at every length at least 320, with equality at the cutoff allowed. The source and Lean use the same right-nested expression.",
+      "dependencies": "The frozen code uses natural number totient and the list fold. The universal quantifier applies at every length at least 320, with equality at the cutoff allowed.",
+      "hypotheses": "The universal quantifier applies at every length at least 320, with equality at the cutoff allowed. The fold is applied on natural-number arguments.",
+      "nonvacuity": "The immediately preceding term at 319 is 48, and the term at 320 is 20. The independent finite scan checks this boundary.",
+      "quantifiers": "The universal quantifier applies at every length at least 320, with equality at the cutoff allowed.",
+      "scope_and_credit": "The clause comes from the fixed source or its indexed definition. The immediately preceding term at 319 is 48, and the term at 320 is 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The independent table computation confirms the cutoff and all subsequent tabulated values through ten thousand.",
+      "clause": "value",
+      "conclusion": "For each allowed length the nested expression equals 20, through the same digit-free totient recurrence. The corresponding proposition is checked at the stated index.",
+      "definitions": "For each allowed length the nested expression equals 20, through the same digit-free totient recurrence. The source and Lean use the same right-nested expression.",
+      "dependencies": "The frozen code uses natural number totient and the list fold. For each allowed length the nested expression equals 20, through the same digit-free totient recurrence.",
+      "hypotheses": "For each allowed length the nested expression equals 20, through the same digit-free totient recurrence. The fold is applied on natural-number arguments.",
+      "nonvacuity": "The independent table computation confirms the cutoff and all subsequent tabulated values through ten thousand. The independent finite scan checks this boundary.",
+      "quantifiers": "For each allowed length the nested expression equals 20, through the same digit-free totient recurrence.",
+      "scope_and_credit": "The clause comes from the fixed source or its indexed definition. The independent table computation confirms the cutoff and all subsequent tabulated values through ten thousand.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "75831d55b904648ce2547cfa50e75b1c76a05b9b6b2556b2336437a6b4025d85",
+  "repository": "lean4human/L4H-20261226-104851-B075-XausaOddTotientTwentyFromThreeHundredTwenty",
+  "reviewer_operation": "site-review-tPj73vBvL04srGx8865LgUpNUDHWhji5dZvQk9B3fSg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original fixed record proposes equality to twenty at all lengths from 320 onward inclusive. The Lean target preserves both the value and cutoff. The cited short and bounded synchronization certificates address finite ranges. The first general reduction still requires its third uniform bound, and the second requires equality at an admissible shorter tail cut. The later block reduction remains conditional on its two displayed trajectory hypotheses.",
+  "source_digest": "466c69a146f6b650aec11adbe62480cf068867d3adbf046e66d8f4a9b13946d7",
+  "target_id": "proposition"
+}
