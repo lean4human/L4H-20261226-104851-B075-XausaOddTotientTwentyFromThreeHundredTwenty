@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-104851-B075-XausaOddTotientTwentyFromThreeHundredTwenty",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "91fe411c53f64b09604b30a542cb3a3c7d13d0fd30b4aa5513319cb25db72418",
+      "source": {
+        "revision": "22339dfa63f1e213c24e00390252ebcd41042ab0",
+        "path": "README.md",
+        "sha256": "466c69a146f6b650aec11adbe62480cf068867d3adbf046e66d8f4a9b13946d7",
+        "authors": [
+          "Paolo Xausa"
+        ],
+        "locator": "Paolo Xausa, OEIS A380415, revision sixteen, lines five through eight, Conjecture two on the exact cutoff.",
+        "prior_credit": "Paolo Xausa proposed the conjecture in OEIS A380415 in January 2025. Luis Palacios Vela and Christian Wolird had observed apparent boundedness for odd inputs. In Open Math Agents, mradon1337 stated the conjectures and Cryptokraken974 gave two reductions. Finite checks are due to sashaMSU, gabriellignelli and longvvy. Building on work by Cryptokraken974, vincentkoc verified a bounded range of inputs to the outer layers."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is the nested totient on the first $n$ positive odd numbers equal to $20$ for every integer $n\\ge320$?",
+          "title": "Is the nested totient on odd numbers always twenty from the three hundred and twentieth term onward",
+          "value": "The proposed starting index cannot be lowered because the preceding term is forty-eight. A list of allowed values alone would not determine when changes stop."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge320$，前 $n$ 个正奇数的嵌套欧拉函数值是否都等于 $20$？",
+          "title": "奇数嵌套欧拉函数从第三百二十项起是否恒为二十",
+          "value": "前一项等于四十八，所以猜想给出的起始下标不能再提前。仅仅知道允许哪些取值，仍无法确定数列何时停止变化。"
+        }
+      }
+    }
+  }
 }
